@@ -1,0 +1,5 @@
+file	public address	date	sha256
+paper-v3.txt (text of the paper, arXiv v3, August 2026, extracted from the PDF by the census project; read at run time for the GenAI dictionary of Section 3.3 and the skills of Table B1)	https://arxiv.org/pdf/2503.09212v3	2026-12-29 (text made from the PDF with PyMuPDF; not in this repository; a new extraction may differ in layout and hash, the code needs only the two passages)	182431ba87f6ce2219a83f25c74c72a28153b43bc28db505fb3b92c5288c6e9c
+postings.csv (Lightcast US job postings, January 2022 to December 2024: ID, POSTED, COMPANY_NAME, TITLE, ONET, BODY)	none: sold by Lightcast (lightcast.io) under licence	not obtained (2026-12-29)	none
+posting_skills.csv (Lightcast skills tagged to each posting, taxonomy release April 2025: ID, SKILL_NAME)	none: sold by Lightcast under licence	not obtained (2026-12-29)	none
+employer_to_public_firm.csv (COMPANY_NAME, FIRM_ID: which Lightcast employers are the US public firms of the sample)	none: the paper does not say how employers were matched to public firms; the authors' file is not published	not obtained (2026-12-29)	none

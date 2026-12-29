@@ -1,0 +1,8 @@
+Search for materials published since the score (29 December 2026), 7 requests:
+- gh search repos, three queries (current title; first title "Generative AI Adoption Higher Order Skills"; "genai skill reweighting lightcast"): 0 results each.
+- tools/datacite_search.py for row 1190: 0 candidates (log/datacite.tsv).
+- arXiv abstract page https://arxiv.org/abs/2503.09212: versions v1, v2, v3; v3 (August 2026) still the latest; no code or data link of the authors.
+- Zenodo API, query title words and "Gulati": 2,633 loose hits, none by these authors or with this title.
+- openICPSR search by title words: server error 500 (as at intake), not retried.
+Pages that refused the script at the score and were not retried: INSEAD working paper page and author pages (403), SMU CV (bot check), UCL page (no answer). OSF and Harvard Dataverse not tried (refused on this network / down).
+Result: nothing new. Route 1 closed. Route 2 closed: the postings are Lightcast data, a purchase. Route 3.

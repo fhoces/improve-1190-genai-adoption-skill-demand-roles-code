@@ -1,0 +1,2 @@
+Clean copy (29 December 2026): code/, test/ and inputs/paper-v3.txt copied to a new temporary folder; made-up files written again with seed 1190; chain and test_all run there.
+Result: 23 passed, 0 failed; table3.tsv, counts.tsv and main.txt identical (cmp) to out/fake-run/; made-up postings.csv identical.

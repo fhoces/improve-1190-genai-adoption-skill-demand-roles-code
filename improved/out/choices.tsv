@@ -1,0 +1,20 @@
+switch	default	other options	place in the paper	note
+columns (settings.json)	ID, POSTED, COMPANY_NAME, TITLE, ONET, BODY; skills: ID, SKILL_NAME	any names	not stated	Field names follow Lightcast's usual delivery; the paper does not print them. Roles are Lightcast title ids, as in Table A1.
+firm_match	file employer_to_public_firm.csv, exact employer name	none in our code	Section 3.1, footnote 2 ("U.S. public firms"); method not stated	A missing input, not code of ours. Decides which firms enter.
+first_month, last_month	2022-01 to 2024-12	any	Section 3.1	Months taken from the posting date.
+post_from_month	2022-11 (November 2022 included)	2022-12	Sections 3.3 and 3.4	"from November 2022 ... onwards"; GenAI postings "since November 2022".
+treatment_level	role: a role is treated in every firm once any sample firm posts it with a GenAI term	firm_role	Section 3.3 ("at the role level"), Section 3.4 ("by any firm"), Table 3 note	The firm-role reading is a diagnostic only.
+keyword_match	whole_word, case ignored, any white space between words	substring	Section 3.3 (terms printed, matching rule not stated)	Whole words: "LLMs", "GPT-4o" and "prompt engineering" do not match. Substring would match them, and also "grokking". Can matter.
+text searched	BODY	BODY with the title	Section 3.1 ("full text"), Section 3.3	
+sample	firms with a GenAI posting from November 2022; their postings in the six-digit O*NET codes of those GenAI postings	none	Section 3.1	214 occupations and 595 firms in the paper.
+occupation_digits	7 characters of the O*NET code (six-digit SOC, e.g. 11-1021)	10 (O*NET with suffix)	Section 3.1, Appendix A	
+skill lists	Lightcast skills in brackets in Table B1, read from the paper text; name equal ignoring case	keywords in bold	Section 3.2, Appendix B, Table B1	
+dedupe_skills_within_posting	true	false	not stated	A skill tagged twice in one posting counts once.
+no_skill_postings	drop (no intensity, no weight)	zero (intensity 0)	not stated	The ratio has no value without skills.
+intensity	100 x category skills / all skills, per posting, then plain mean by firm-role-month	ratio of sums	Section 3.2; Table 3 note	
+counts	asinh of the raw count per posting, then plain mean by firm-role-month; other = all - social - cognitive	none	Section 4.3; Table 2 and Table 3 notes	
+regression	weighted least squares, weight = postings in the cell; fixed effects firm-role and month; singletons kept	singletons dropped (beta unchanged)	Section 3.4, equation (2), Table 3 note	
+small_sample_factor	true: two-way clustered by firm and role, each term G/(G-1) x (N-1)/(N-K)	false	Section 3.4 (clustering named, factor not)	Affects the standard error only.
+mean_dv	unweighted mean of the cell outcome over the regression cells	weighted by postings	Table 2 ("averaged at the firm-role-month level"), Table 3 "Mean DV"	Main output = 100 x beta / mean.
+deduplication of postings	none beyond Lightcast's own	none	Section 3.1	
+language-model step	none in the chain	none	Appendix C	The manual review of keyword contexts is a validation, not a step of the number.

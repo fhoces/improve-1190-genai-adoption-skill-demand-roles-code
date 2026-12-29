@@ -1,0 +1,10 @@
+Three inputs are missing. The chain stops with "STOP: input missing" until they are put in this folder.
+
+1. postings.csv: Lightcast job postings of US employers, January 2022 to December 2024, one row per posting.
+   Columns used (renamable in code/settings.json): ID, POSTED (yyyy-mm-dd), COMPANY_NAME, TITLE (Lightcast role id, "ET" + 16 characters),
+   ONET (O*NET code, e.g. 11-1021.00), BODY (full text). Held by Lightcast, sold under licence.
+2. posting_skills.csv: one row per posting and Lightcast skill (taxonomy release April 2025). Columns used: ID, SKILL_NAME.
+3. employer_to_public_firm.csv: COMPANY_NAME (as in postings.csv), FIRM_ID (any id of the public firm). The paper restricts the sample
+   to "U.S. public firms" (Section 3.1) and does not say how employer names were matched to them. This file is the authors' step;
+   our code does not build or guess it.
+The paper text (paper-v3.txt) is the fourth input: see the top README for how to make it. It is listed in SOURCES.tsv.

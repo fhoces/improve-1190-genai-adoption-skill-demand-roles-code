@@ -1,0 +1,36 @@
+{
+  "_about": "Every open choice of the chain, one switch each. The place in the paper and the reason are in out/choices.tsv and log/frozen.txt.",
+  "files": {
+    "postings": "postings.csv",
+    "skills": "posting_skills.csv",
+    "firm_match": "employer_to_public_firm.csv",
+    "paper_text": "paper-v3.txt"
+  },
+  "columns": {
+    "id": "ID",
+    "date": "POSTED",
+    "employer": "COMPANY_NAME",
+    "role": "TITLE",
+    "onet": "ONET",
+    "text": "BODY",
+    "skill_name": "SKILL_NAME",
+    "firm_id": "FIRM_ID"
+  },
+  "paper_markers": {
+    "dict_start": "Our dictionary comprises three types of terms",
+    "dict_end": "We deliberately restrict",
+    "b1_start": "Table B1. Lightcast skills",
+    "b1_end": "Note: The keywords in Bold"
+  },
+  "first_month": "2022-01",
+  "last_month": "2024-12",
+  "post_from_month": "2022-11",
+  "treatment_level": "role",
+  "keyword_match": "whole_word",
+  "occupation_digits": 7,
+  "dedupe_skills_within_posting": true,
+  "no_skill_postings": "drop",
+  "small_sample_factor": true,
+  "mean_dv": "unweighted",
+  "chunk_rows": 500000
+}

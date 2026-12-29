@@ -1,0 +1,59 @@
+FROZEN NOTE, study 1190 (Gulati, Marchetti, Puranam and Sevcenko, arXiv 2503.09212 v3, August 2026). Route 3: our code from the paper, never run on the authors' data.
+Clock (date): Tue Dec 29 06:34:55 PST 2026
+
+1. Main number and its place.
+   Table 3, model 2 (Social Skills Intensity): coefficient on GenAI Role x Post ChatGPT Launch = -0.111 (SE 0.040, p 0.006), N 1,709,731
+   firm-role-month cells, 595 firms, 41,852 roles, Mean DV 3.272. Text p. 23: "Relative to the sample mean, the value is 3.392% lower."
+   Abstract: relative demand for social skills fell by 3.4 percent. Main output = 100 x beta / Mean DV, in percent.
+   Side outputs computed by the same code: models 1, 3, 4, 5 of Table 3 (cognitive intensity -0.050; IHS counts -0.005, -0.008, 0.024).
+
+2. Match rule (for anyone who runs the code on the Lightcast data): within 4 percent in levels and the same direction; AND, because
+   the number has one or two digits and a 4 percent band is narrow but "no effect" lies outside it, it must round to the printed digits
+   (-3.4 percent; beta -0.111). Both conditions hold together. A side number that misses while the main one matches keeps the level.
+   Here no match can be tried: the postings are a purchase. Level sought: 4, marks "our code, never run on the authors' data".
+
+3. Inputs.
+   a. Lightcast job postings, US, January 2022 to December 2024: one row per posting with id, posting date, employer name, Lightcast
+      role (title id, "ET" + 16 hex, as in Table A1), O*NET code, full text. Lightcast skills (taxonomy release April 2025, Appendix B),
+      one row per posting and skill. Holder: Lightcast, by purchase or licence. Not obtained. Column names are not printed in the
+      paper; ours follow Lightcast's usual delivery (ID, POSTED, COMPANY_NAME, TITLE, TITLE_NAME, ONET, BODY; skills: ID, SKILL_NAME)
+      and can be renamed in code/settings.json.
+   b. Employer-to-public-firm match: not explained in the paper (Section 3.1 says only "U.S. public firms"). A missing input:
+      inputs/employer_to_public_firm.csv (COMPANY_NAME, FIRM_ID). Our code does not build it and does not guess it.
+   c. The paper's own text (arXiv v3, text extracted from the PDF by the census project): the GenAI dictionary (Section 3.3, p. 18)
+      and the Lightcast skills of Table B1 (p. 45) are read from it at run time, never typed into the code.
+
+4. Choices the paper leaves open, option chosen, reason (switches in code/settings.json).
+   C1 treatment level: a role is a GenAI role when any posting of that role by ANY sample firm from November 2022 on has a keyword
+      (Section 3.4 "at least one job posting by any firm"; Section 3.3 defines it "at the role level"; 3,569 roles). Other option:
+      firm-role level, diagnostic only.
+   C2 first post month: November 2022 included ("from November 2022 ... onwards", Section 3.3; "since November 2022", Section 3.1).
+   C3 text searched: BODY (the full text, Section 3.1). Case-insensitive, whole-word match of each printed term, any run of white space
+      between the words of a term, hyphens literal.
+   C4 sample: firms = matched public firms with at least one GenAI posting from November 2022 to December 2024; occupations = the
+      six-digit O*NET SOC codes (first 7 characters of the O*NET code) of those GenAI postings; all postings of these firms in these
+      occupations, January 2022 to December 2024 (Section 3.1).
+   C5 skills: a skill counts as social (cognitive) when its name equals, ignoring case, one of the Lightcast skills in brackets in
+      Table B1. Each skill counted once per posting (duplicates of a skill in one posting dropped).
+   C6 postings with no skills: dropped from the intensity measures (the ratio is undefined), kept for the posting count weight?
+      No: dropped altogether from the cell for every outcome, so that the weight counts the postings behind the average.
+      Reason: the paper gives no rule; the ratio has no value without a denominator. Other option (intensity 0) as a switch.
+   C7 intensity = 100 x (social skills / all skills) per posting (Table 3 note: "expressed as a percentage"); averaged with equal
+      weight over postings within firm-role-month. Counts: asinh(raw count) per posting, then averaged (Table 2 note).
+   C8 regression: weighted least squares, weight = postings in the cell, fixed effects firm-role and month, one regressor
+      GenAIRole x Post. Singletons kept (the regression N equals the sample's cell count in Section 3.1, and singletons do not move beta).
+   C9 standard errors: two-way clustered by firm and by role (Cameron, Gelbach and Miller), each term with its own G/(G-1) x (N-1)/(N-K)
+      factor. Side output only.
+   C10 Mean DV: unweighted mean of the cell-level outcome over all cells in the regression (Table 2 "averaged at the firm-role-month
+      level"). The weighted mean is printed only as a diagnostic.
+   C11 no further deduplication (Lightcast deduplicates, Section 3.1). No language-model step exists in the chain that makes the number
+      (the keyword review of Appendix C is a validation, not a step of the number).
+
+5. Tests that must fail (planted errors), each run on made-up files:
+   P1 weights left out of the regression; P2 treatment taken from keywords before November 2022 too; P3 treatment at firm-role level;
+   P4 skills merged to postings by row order instead of posting id; P5 postings with no skills given intensity 0 (or a posting-level
+   regression instead of the cell average); P6 occupation filter left out; P7 month fixed effects left out.
+   Passing checks required: the weighted fixed-effects estimator equals a dense dummy-variable regression to 1e-8; the treated roles,
+   firms, occupations and cells equal those the generator wrote down; the whole chain equals an independent short re-computation in test/.
+
+6. What I had seen before this note: the printed numbers above (Tables 2 and 3, p. 23), the intake and score text. No result of ours exists.

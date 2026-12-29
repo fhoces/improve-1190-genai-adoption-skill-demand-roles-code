@@ -1,0 +1,26 @@
+result	check	ours	compared with
+PASS	paper list: 18 GenAI terms, from 'generative AI' to 'prompt engineer'	18	18
+PASS	paper list: 14 cognitive Lightcast skills in Table B1	14	14
+PASS	paper list: 22 social Lightcast skills in Table B1	22	22
+PASS	estimator: beta equals the dense dummy regression	-0.06125491547213682	-0.061254915472136545
+PASS	estimator: two-way clustered SE equals the hand-written formula	0.2682854202233957	0.26828542022341384
+PASS	sample: genai_postings_from_post_month equals what the generator wrote	1473	1473
+PASS	sample: firms equals what the generator wrote	34	34
+PASS	sample: occupations equals what the generator wrote	22	22
+PASS	sample: genai_roles equals what the generator wrote	57	57
+PASS	cells: N equals the independent re-computation	14789	14789
+PASS	model 1: beta equals the independent re-computation	-0.990388123013921	-0.990388123013977
+PASS	model 1: mean of the outcome equals the re-computation	6.52275703144544	6.522757031445509
+PASS	model 2: beta equals the independent re-computation	-1.14121644527663	-1.14121644527657
+PASS	model 2: mean of the outcome equals the re-computation	8.65311974403129	8.653119744031367
+PASS	model 3: beta equals the independent re-computation	-0.0211220523246059	-0.021122052324608554
+PASS	model 3: mean of the outcome equals the re-computation	0.500025246519357	0.5000252465193873
+PASS	model 4: beta equals the independent re-computation	-0.0145842679201128	-0.014584267920111731
+PASS	model 4: mean of the outcome equals the re-computation	0.62971035254257	0.6297103525425957
+PASS	model 5: beta equals the independent re-computation	0.151738723962468	0.1517387239624701
+PASS	model 5: mean of the outcome equals the re-computation	2.76886620984639	2.7688662098462724
+PASS	direction: the decline the generator planted in social intensity shows	-1.14121644527663	< 0
+PASS	direction: the rise the generator planted in other skills shows	0.151738723962468	> 0
+PASS	missing match file: clear stop	STOP: input missing	STOP: input missing
+
+23 passed, 0 failed

@@ -5,8 +5,8 @@
 | Study | How Generative AI Adoption Alters the Demand for Cognitive and Social Skills Within Roles: A Skill-Centric Analysis |
 | Authors | Piyush Gulati, Arianna Marchetti, Phanish Puranam and Victoria Sevcenko, 2026 |
 | Version used | arXiv 2503.09212, version 3, August 2026 (https://arxiv.org/abs/2503.09212v3) |
-| Census score before | 3 of 7: method described in detail; no code or data published |
-| Census score after | 4 of 7: code written from the paper, from the postings as the paper describes them to the main number; it cannot run without the Lightcast postings and the authors' match of employers to public firms; mark "our code, never run on the authors' data" |
+| Census score before | 2 of 6: method described in detail; no code or data published |
+| Census score after | 3 of 6: code written from the paper, from the postings as the paper describes them to the main number; it cannot run without the Lightcast postings and the authors' match of employers to public firms; mark "our code, never run on the authors' data" |
 | Date | 29 December 2026 |
 | Done by | Claude Opus, under the census project's improvement protocol |
 | Cost | 5.29 dollars at API list prices: 2.53 for the searches, the code and its checks and 2.76 for the second check and this repository |
